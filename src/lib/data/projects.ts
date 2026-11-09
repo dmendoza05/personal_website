@@ -75,6 +75,7 @@ export const projects: Project[] = [
 			{ kind: 'source', href: 'https://github.com/dmendoza05/personal_website' },
 			{ kind: 'live', href: 'https://danielmendoza.io' }
 		],
+		releaseBadge: 'https://img.shields.io/github/v/release/dmendoza05/personal_website',
 		featured: true
 	},
 	{
