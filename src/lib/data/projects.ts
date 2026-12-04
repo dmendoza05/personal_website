@@ -75,6 +75,7 @@ export const projects: Project[] = [
 			{ kind: 'source', href: 'https://github.com/dmendoza05/personal_website' },
 			{ kind: 'live', href: 'https://danielmendoza.io' }
 		],
+		releaseBadge: 'https://img.shields.io/github/v/release/dmendoza05/personal_website',
 		featured: true
 	},
 	{
@@ -95,6 +96,18 @@ export const projects: Project[] = [
 			}
 		],
 		releaseBadge: 'https://img.shields.io/github/v/release/dmendoza05/darkside'
+	},
+	{
+		slug: 'anvil',
+		title: 'Anvil',
+		description:
+			'A local-first resume curator that tailors your master resume to each job posting, scores keyword matches, and tracks applications. Optional AI tailoring with Claude Code or OpenRouter.',
+		type: 'website',
+		date: '2026-12-02',
+		tags: ['typescript', 'react', 'tailwindcss', 'shadcn-ui', 'sqlite'],
+		keywords: ['resume', 'job applications', 'ats', 'mcp', 'ai'],
+		thumbnail: '/projects/anvil.png',
+		links: [{ kind: 'source', href: 'https://github.com/dmendoza05/anvil' }]
 	}
 ];
 
