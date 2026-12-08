@@ -25,6 +25,11 @@ export const projectTypes = [
 		id: 'desktop-app',
 		label: 'Desktop app',
 		icon: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 21h8M12 17v4'
+	},
+	{
+		id: 'ai-tool',
+		label: 'AI tool',
+		icon: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z'
 	}
 ] as const;
 
@@ -102,12 +107,32 @@ export const projects: Project[] = [
 		title: 'Anvil',
 		description:
 			'A local-first resume curator that tailors your master resume to each job posting, scores keyword matches, and tracks applications. Optional AI tailoring with Claude Code or OpenRouter.',
-		type: 'website',
+		type: 'ai-tool',
 		date: '2026-12-02',
 		tags: ['typescript', 'react', 'tailwindcss', 'shadcn-ui', 'sqlite'],
 		keywords: ['resume', 'job applications', 'ats', 'mcp', 'ai'],
 		thumbnail: '/projects/anvil.png',
-		links: [{ kind: 'source', href: 'https://github.com/dmendoza05/anvil' }]
+		links: [
+			{ kind: 'source', href: 'https://github.com/dmendoza05/anvil' },
+			{ kind: 'live', href: 'https://anvil.danielmendoza.io' }
+		],
+		releaseBadge: 'https://img.shields.io/github/v/release/dmendoza05/anvil'
+	},
+	{
+		slug: 'randombranch',
+		title: 'randombranch.xyz',
+		description:
+			'A lightweight, statically rendered personal calling card built with Next.js and Tailwind CSS, deployed on Cloudflare Workers.',
+		type: 'website',
+		date: '2026-12-02',
+		tags: ['typescript', 'nextjs', 'react', 'tailwindcss', 'cloudflare'],
+		keywords: ['portfolio', 'static site', 'shaders'],
+		thumbnail: '/projects/randombranch.png',
+		links: [
+			{ kind: 'source', href: 'https://github.com/dmendoza05/randombranch' },
+			{ kind: 'live', href: 'https://randombranch.xyz' }
+		],
+		releaseBadge: 'https://img.shields.io/github/v/release/dmendoza05/randombranch'
 	}
 ];
 
