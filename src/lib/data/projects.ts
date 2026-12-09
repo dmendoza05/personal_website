@@ -53,6 +53,8 @@ export type Project = {
 	tags: SkillId[];
 	keywords: string[];
 	thumbnail?: string;
+	/** Image URLs shown in order as the project's preview slideshow. */
+	slideshowImages?: string[];
 	links: ProjectLink[];
 	releaseBadge?: string;
 	featured?: boolean;
@@ -92,7 +94,13 @@ export const projects: Project[] = [
 		date: '2026-09-13',
 		tags: ['javascript', 'html', 'css'],
 		keywords: ['dark mode', 'eye care'],
-		thumbnail: '/projects/darkside.jpg',
+		thumbnail: '/projects/darkside/darkside.jpg',
+		slideshowImages: [
+			'/projects/darkside/popup.png',
+			'/projects/darkside/settings.png',
+			'/projects/darkside/custom-presets.png',
+			'/projects/darkside/help.png'
+		],
 		links: [
 			{ kind: 'source', href: 'https://github.com/dmendoza05/darkside' },
 			{
