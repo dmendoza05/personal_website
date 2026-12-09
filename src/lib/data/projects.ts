@@ -119,7 +119,7 @@ export const projects: Project[] = [
 		date: '2026-12-02',
 		tags: ['typescript', 'react', 'tailwindcss', 'shadcn-ui', 'sqlite'],
 		keywords: ['resume', 'job applications', 'ats', 'mcp', 'ai'],
-		thumbnail: '/projects/anvil.png',
+		thumbnail: '/projects/anvil/anvil.png',
 		links: [
 			{ kind: 'source', href: 'https://github.com/dmendoza05/anvil' },
 			{ kind: 'live', href: 'https://anvil.danielmendoza.io' }

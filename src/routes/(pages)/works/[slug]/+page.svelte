@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { m } from '$lib/paraglide/messages.js';
 	import { site } from '$lib/data/site';
@@ -29,6 +29,11 @@
 		const path = navigation.to?.url.pathname ?? '';
 		if (!isWorksIndex(path) || prefersReducedMotion()) return;
 		return startWorkHeroTransition(navigation.complete);
+	});
+
+	afterNavigate(() => {
+		scrollEl?.scrollTo({ top: 0 });
+		showBackToTop = false;
 	});
 
 	const project = $derived(data.project);
@@ -256,9 +261,7 @@
 		<button
 			type="button"
 			onclick={scrollToTop}
-			aria-label={m.works_back_to_top()}
-			title={m.works_back_to_top()}
-			class="absolute right-6 bottom-6 z-20 flex size-11 items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-lg backdrop-blur-sm transition-colors hover:border-accent/60 sm:right-8 sm:bottom-8"
+			class="absolute right-6 bottom-6 z-20 flex h-11 items-center justify-center gap-2 rounded-full border border-border bg-card/95 px-4 text-sm font-medium text-foreground shadow-lg backdrop-blur-sm transition-colors hover:border-accent/60 sm:right-8 sm:bottom-8"
 		>
 			<svg
 				class="size-5"
@@ -270,6 +273,7 @@
 			>
 				<path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7" />
 			</svg>
+			<span>{m.works_back_to_top()}</span>
 		</button>
 	{/if}
 </div>
