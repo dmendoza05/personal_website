@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fly } from 'svelte/transition';
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { m } from '$lib/paraglide/messages.js';
@@ -16,14 +17,18 @@
 	const chip =
 		'inline-flex items-center gap-1.5 rounded-sm border border-border bg-card px-2.5 py-1 text-sm text-foreground';
 	const WORDS_PER_MINUTE = 230;
+	const globeIcon = getProjectType('website').icon;
 	const initials = site.name
 		.split(' ')
 		.map((word) => word[0])
 		.join('');
 	const BACK_TO_TOP_OFFSET = 600;
+	const TOAST_DURATION_MS = 2500;
 
 	let scrollEl = $state<HTMLElement>();
 	let showBackToTop = $state(false);
+	let showAlreadyHere = $state(false);
+	let alreadyHereTimer: ReturnType<typeof setTimeout> | undefined;
 
 	onNavigate((navigation) => {
 		const path = navigation.to?.url.pathname ?? '';
@@ -59,6 +64,14 @@
 
 	function scrollToTop() {
 		scrollEl?.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+	}
+
+	function onLinkClick(event: MouseEvent, href: string) {
+		if (href !== site.url) return;
+		event.preventDefault();
+		showAlreadyHere = true;
+		clearTimeout(alreadyHereTimer);
+		alreadyHereTimer = setTimeout(() => (showAlreadyHere = false), TOAST_DURATION_MS);
 	}
 
 	function prefersReducedMotion(): boolean {
@@ -97,9 +110,36 @@
 					href={link.href}
 					target="_blank"
 					rel="noopener noreferrer"
+					onclick={(event) => onLinkClick(event, link.href)}
 					class="{chip} transition-colors hover:border-accent/60"
 				>
+					{#if link.kind === 'source'}
+						<SkillLogo id="github" class="size-3.5 shrink-0" />
+					{:else if link.kind === 'live'}
+						<svg
+							class="size-3.5 shrink-0"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							aria-hidden="true"
+						>
+							<path stroke-linecap="round" stroke-linejoin="round" d={globeIcon} />
+						</svg>
+					{/if}
 					{linkLabel(link.kind)}
+					{#if link.kind === 'live'}
+						<svg
+							class="size-3.5 shrink-0"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							aria-hidden="true"
+						>
+							<path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+						</svg>
+					{/if}
 				</a>
 			</li>
 		{/each}
@@ -276,6 +316,20 @@
 			<span>{m.works_back_to_top()}</span>
 		</button>
 	{/if}
+
+	<div
+		class="pointer-events-none fixed inset-x-0 bottom-6 z-30 flex justify-center px-4 sm:bottom-8"
+		aria-live="polite"
+	>
+		{#if showAlreadyHere}
+			<p
+				transition:fly={{ y: 8, duration: prefersReducedMotion() ? 0 : 200 }}
+				class="rounded-sm border border-border bg-card/95 px-4 py-2.5 text-sm font-medium text-foreground shadow-lg backdrop-blur-sm"
+			>
+				{m.works_already_here()}
+			</p>
+		{/if}
+	</div>
 </div>
 
 <style>

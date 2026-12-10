@@ -72,12 +72,12 @@ export const projects: Project[] = [
 		slug: 'danielmendoza-website',
 		title: 'danielmendoza.io',
 		description:
-			'A SvelteKit portfolio site with projects, an about page, and a markdown-powered blog. Built with Tailwind CSS and i18n support.',
+			'A personal website that works as a calling card, digital resume, and portfolio, with my works, an about page, a downloadable resume, a blog, and a public stats dashboard.',
 		type: 'website',
 		date: '2026-07-13',
 		tags: ['sveltekit', 'typescript', 'tailwindcss'],
 		keywords: ['portfolio', 'i18n'],
-		thumbnail: '/projects/danielmendoza-website.jpg',
+		thumbnail: '/projects/danielmendoza-website/danielmendoza-website.jpg',
 		links: [
 			{ kind: 'source', href: 'https://github.com/dmendoza05/personal_website' },
 			{ kind: 'live', href: 'https://danielmendoza.io' }
@@ -135,7 +135,7 @@ export const projects: Project[] = [
 		date: '2026-12-02',
 		tags: ['typescript', 'nextjs', 'react', 'tailwindcss', 'cloudflare'],
 		keywords: ['portfolio', 'static site', 'shaders'],
-		thumbnail: '/projects/randombranch.png',
+		thumbnail: '/projects/randombranch/randombranch.png',
 		links: [
 			{ kind: 'source', href: 'https://github.com/dmendoza05/randombranch' },
 			{ kind: 'live', href: 'https://randombranch.xyz' }
