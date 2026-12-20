@@ -10,6 +10,7 @@ function inlineMarkdown(text: string): string {
 	return escapeHtml(text)
 		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 		.replace(/`([^`]+)`/g, '<code>$1</code>')
+		.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" loading="lazy" />')
 		.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 }
 

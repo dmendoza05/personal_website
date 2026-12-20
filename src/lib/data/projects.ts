@@ -53,6 +53,8 @@ export type Project = {
 	tags: SkillId[];
 	keywords: string[];
 	thumbnail?: string;
+	/** Image URLs shown in order as the project's preview slideshow. */
+	slideshowImages?: string[];
 	links: ProjectLink[];
 	releaseBadge?: string;
 	featured?: boolean;
@@ -70,12 +72,12 @@ export const projects: Project[] = [
 		slug: 'danielmendoza-website',
 		title: 'danielmendoza.io',
 		description:
-			'A SvelteKit portfolio site with projects, an about page, and a markdown-powered blog. Built with Tailwind CSS and i18n support.',
+			'A personal website that works as a calling card, digital resume, and portfolio, with my works, an about page, a downloadable resume, a blog, and a public stats dashboard.',
 		type: 'website',
 		date: '2026-07-13',
 		tags: ['sveltekit', 'typescript', 'tailwindcss'],
 		keywords: ['portfolio', 'i18n'],
-		thumbnail: '/projects/danielmendoza-website.jpg',
+		thumbnail: '/projects/danielmendoza-website/danielmendoza-website.jpg',
 		links: [
 			{ kind: 'source', href: 'https://github.com/dmendoza05/personal_website' },
 			{ kind: 'live', href: 'https://danielmendoza.io' }
@@ -92,7 +94,13 @@ export const projects: Project[] = [
 		date: '2026-09-13',
 		tags: ['javascript', 'html', 'css'],
 		keywords: ['dark mode', 'eye care'],
-		thumbnail: '/projects/darkside.jpg',
+		thumbnail: '/projects/darkside/darkside.jpg',
+		slideshowImages: [
+			'/projects/darkside/popup.png',
+			'/projects/darkside/settings.png',
+			'/projects/darkside/custom-presets.png',
+			'/projects/darkside/help.png'
+		],
 		links: [
 			{ kind: 'source', href: 'https://github.com/dmendoza05/darkside' },
 			{
@@ -111,7 +119,7 @@ export const projects: Project[] = [
 		date: '2026-12-02',
 		tags: ['typescript', 'react', 'tailwindcss', 'shadcn-ui', 'sqlite'],
 		keywords: ['resume', 'job applications', 'ats', 'mcp', 'ai'],
-		thumbnail: '/projects/anvil.png',
+		thumbnail: '/projects/anvil/anvil.png',
 		links: [
 			{ kind: 'source', href: 'https://github.com/dmendoza05/anvil' },
 			{ kind: 'live', href: 'https://anvil.danielmendoza.io' }
@@ -127,7 +135,7 @@ export const projects: Project[] = [
 		date: '2026-12-02',
 		tags: ['typescript', 'nextjs', 'react', 'tailwindcss', 'cloudflare'],
 		keywords: ['portfolio', 'static site', 'shaders'],
-		thumbnail: '/projects/randombranch.png',
+		thumbnail: '/projects/randombranch/randombranch.png',
 		links: [
 			{ kind: 'source', href: 'https://github.com/dmendoza05/randombranch' },
 			{ kind: 'live', href: 'https://randombranch.xyz' }

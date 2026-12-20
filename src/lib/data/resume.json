@@ -1,22 +1,27 @@
 {
 	"name": "Daniel Mendoza",
-	"title": "Software Engineer",
-	"location": "Los Angeles Metropolitan Area",
+	"title": "Software Engineer III",
+	"location": "Glendale, CA",
 	"website": "danielmendoza.io",
 	"linkedin": "linkedin.com/in/dmendoza05",
 	"github": "github.com/dmendoza05",
-	"summary": "Software Engineer with 10+ years of experience building front-end web and mobile experiences for education products. Work spans ABCmouse, ReadingIQ, Mastery Schools products, and in-house content tooling. Skilled in JavaScript, TypeScript, Angular, React, Flutter, and collaborative agile delivery.",
+	"summary": "Software engineer with 10+ years building customer-facing web products in TypeScript, JavaScript, HTML, and CSS. Shipped production interfaces in Svelte and shared component libraries; React from side projects. Work spans learning products, conversion flows, content-authoring tools, and data visualizations, on REST and gRPC APIs with Node.js. Led an AI-assisted curriculum prototype and uses Claude, Cursor, and Claude Code in daily engineering. Delivers with Vitest, Playwright, GitLab CI, and Datadog, and partners with design, product, and data.",
 	"experience": [
 		{
 			"company": "Age of Learning",
 			"role": "Software Engineer III",
-			"period": "May 2022 – September 2026",
+			"period": "May 2022 – Sep 2026",
 			"employment": "Full-time, Hybrid",
 			"location": "Glendale, CA",
 			"bullets": [
-				"Build and maintain in-house tooling for educational content creation and organization",
-				"Prototype early AI features for educational content creation and in-game integration",
-				"Collaborate with cross-functional teams to implement games, features, and tools for My Reading Academy and My Math Academy"
+				"Built ABCmouse 2.0 Teacher and a school analytics dashboard in TypeScript and Svelte, with shared UI components, D3.js and Chart.js visualizations, and REST/gRPC APIs",
+				"Delivered account creation, subscription, and checkout flows, and instrumented conversion tracking with Adjust, Google Analytics, and Snowflake",
+				"Partnered with cross-functional teams to ship games, features, and tools for the My Reading Academy and My Math Academy learning products",
+				"Led a small team researching AI for an internal learning product, fine-tuning datasets and answers with early OpenAI models",
+				"Developed content-authoring tools for learning designers, and led design, frontend, and QA for an AI-assisted curriculum and lesson-plan prototype",
+				"Prototyped early AI features for educational content creation and in-game integration",
+				"Migrated a product from Flutter to Svelte in weeks, and kept releases reliable with Playwright tests, GitLab CI, Datadog monitoring, and code review",
+				"Mentored associate software engineers and interns"
 			]
 		},
 		{
@@ -26,9 +31,12 @@
 			"employment": "Full-time, Remote",
 			"location": "Glendale, CA",
 			"bullets": [
-				"Maintained, published, and released the ReadingIQ web and mobile platforms (iOS and Android)",
-				"Contributed to the ABCmouse International app and its launch in multiple target markets",
-				"Adopted Unity and C# to support development of International ABCmouse products"
+				"Shipped ReadingIQ on web, iOS, and Android through full production release cycles, including App Store and Google Play launches",
+				"Migrated the ReadingIQ codebase from Flutter 1 to Flutter 2",
+				"Built ABCmouse International client features for multiple markets, picking up Unity and C# when the product required it",
+				"Adapted ReadingIQ and other learning products for free at-home access during coronavirus school closures, for the 400,000+ U.S. children whose schools closed",
+				"Partnered with DevOps to maintain the legacy Jenkins workflow",
+				"Mentored multiple interns into full-time software engineer hires after graduation, and coached a QA team member into a software engineer role"
 			]
 		},
 		{
@@ -38,9 +46,10 @@
 			"employment": "Full-time, On-site",
 			"location": "Glendale, CA",
 			"bullets": [
-				"Supported front-end development for ABCmouse and ReadingIQ product initiatives",
-				"Helped build the book player for the web version of ReadingIQ",
-				"Designed and implemented features for the ABCmouse 1.0 product"
+				"Developed production web UIs for the ABCmouse and ReadingIQ children's learning products in JavaScript, HTML, and CSS, including the ReadingIQ web book player",
+				"Built front-end features for the ReadingIQ web product from its early launch",
+				"Maintained and extended features for the ABCmouse parent section",
+				"Partnered with design and product to take consumer features from idea to launch"
 			]
 		},
 		{
@@ -50,35 +59,60 @@
 			"employment": "Full-time, On-site",
 			"location": "Glendale, CA",
 			"bullets": [
-				"Fixed and shipped production bugs for the ABCmouse 1.0 product",
-				"Supported legacy front-end and back-end systems for ABCmouse 1.0",
-				"Collaborated on migrating ABCmouse 1.0 to the Angular framework"
+				"Shipped production fixes across the ABCmouse 1.0 front end and back end in a large legacy codebase",
+				"Migrated ABCmouse 1.0 to AngularJS, making the client easier to maintain"
 			]
+		},
+		{
+			"company": "Atkinson-Baker, Inc.",
+			"role": "Litigation Support Specialist",
+			"period": "Dec 2013 – Nov 2014",
+			"location": "Glendale, CA",
+			"bullets": []
 		}
 	],
 	"education": [
 		{
 			"school": "General Assembly",
 			"degree": "Full Stack Web Development",
-			"period": "2014 – 2015"
+			"period": "2015"
+		},
+		{
+			"school": "Glendale Community College",
+			"degree": "Undergraduate coursework, Computer Science and Art",
+			"period": "2011 – 2013"
 		}
 	],
 	"skills": [
-		"javascript",
 		"typescript",
+		"javascript",
 		"html",
 		"css",
-		"flutter",
 		"dart",
-		"angular",
+		"svelte",
+		"sveltekit",
 		"react",
+		"litjs",
+		"angular",
+		"flutter",
 		"nodejs",
-		"csharp",
-		"unity",
+		"rest-apis",
+		"grpc",
 		"postgresql",
-		"mongodb",
-		"ruby",
+		"snowflake",
+		"aws",
+		"cloudflare",
+		"cursor",
+		"openai",
+		"playwright",
+		"vitest",
+		"gitlab-ci",
+		"datadog",
+		"github-actions",
+		"jenkins",
 		"git",
+		"ios",
+		"android",
 		"agile"
 	],
 	"languages": [
