@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { backOut } from 'svelte/easing';
 	import { fly } from 'svelte/transition';
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -23,11 +24,14 @@
 		.map((word) => word[0])
 		.join('');
 	const BACK_TO_TOP_OFFSET = 600;
-	const TOAST_DURATION_MS = 2500;
+	const TOAST_DURATION_MS = 3000;
+	const TEXT_SIZES = ['small', 'medium', 'large'] as const;
+	const TEXT_SIZE_GLYPH = { small: 'text-xs', medium: 'text-sm', large: 'text-base' };
 
 	let scrollEl = $state<HTMLElement>();
 	let showBackToTop = $state(false);
 	let showAlreadyHere = $state(false);
+	let textSize = $state<(typeof TEXT_SIZES)[number]>('small');
 	let alreadyHereTimer: ReturnType<typeof setTimeout> | undefined;
 
 	onNavigate((navigation) => {
@@ -87,6 +91,12 @@
 		});
 	}
 
+	function textSizeLabel(size: (typeof TEXT_SIZES)[number]) {
+		if (size === 'medium') return m.works_text_size_medium();
+		if (size === 'large') return m.works_text_size_large();
+		return m.works_text_size_small();
+	}
+
 	function linkLabel(kind: ProjectLinkKind) {
 		if (kind === 'source') return m.works_link_source();
 		if (kind === 'store') return m.works_link_store();
@@ -144,6 +154,33 @@
 			</li>
 		{/each}
 	</ul>
+{/snippet}
+
+{#snippet textSizeControl()}
+	<div class="flex justify-end">
+		<div
+			role="group"
+			aria-label={m.works_text_size()}
+			class="inline-flex overflow-hidden rounded-sm border border-border"
+		>
+			{#each TEXT_SIZES as size (size)}
+				<button
+					type="button"
+					aria-label={textSizeLabel(size)}
+					title={textSizeLabel(size)}
+					aria-pressed={textSize === size}
+					onclick={() => (textSize = size)}
+					class="flex size-8 items-center justify-center font-semibold transition-colors {TEXT_SIZE_GLYPH[
+						size
+					]} {textSize === size
+						? 'bg-foreground text-background'
+						: 'bg-card text-muted hover:text-foreground'}"
+				>
+					A
+				</button>
+			{/each}
+		</div>
+	</div>
 {/snippet}
 
 <svelte:head>
@@ -218,18 +255,23 @@
 		</div>
 
 		<article
-			class="mt-6 border border-border bg-card/95 px-5 py-10 text-foreground backdrop-blur-sm sm:px-8 sm:py-14"
+			data-size={textSize}
+			class="work-article mt-6 border border-border bg-card/95 px-5 py-10 text-foreground backdrop-blur-sm sm:px-8 sm:py-14"
 		>
 			<header>
 				<h1
-					class="text-[32px] leading-[1.2] font-bold tracking-tight text-foreground sm:text-[42px] sm:leading-[1.15]"
+					class="text-[1.8em] leading-[1.2] font-bold tracking-tight text-foreground sm:text-[2.1em] sm:leading-[1.15]"
 				>
 					{project.title}
 				</h1>
 
-				<p class="mt-3 text-xl leading-snug text-muted sm:text-[22px]">
+				<p class="mt-3 text-[1.1em] leading-snug text-muted">
 					{project.description}
 				</p>
+
+				{#if data.articleHtml}
+					<div class="mt-4">{@render textSizeControl()}</div>
+				{/if}
 
 				<div class="mt-8 flex items-center gap-3">
 					<span
@@ -239,8 +281,8 @@
 						{initials}
 					</span>
 					<div class="min-w-0">
-						<p class="text-base text-foreground">{site.name}</p>
-						<p class="flex flex-wrap items-center gap-x-1.5 text-sm text-muted">
+						<p class="text-[0.9em] text-foreground">{site.name}</p>
+						<p class="flex flex-wrap items-center gap-x-1.5 text-[0.8em] text-muted">
 							{#if readMinutes}
 								<span>{m.works_min_read({ minutes: readMinutes })}</span>
 								<span aria-hidden="true">·</span>
@@ -248,7 +290,7 @@
 							<time datetime={project.date}>{formatDate(project.date)}</time>
 						</p>
 					</div>
-					<p class="ml-auto inline-flex shrink-0 items-center gap-1.5 text-sm text-muted">
+					<p class="ml-auto inline-flex shrink-0 items-center gap-1.5 text-[0.8em] text-muted">
 						<svg
 							class="size-4 shrink-0"
 							viewBox="0 0 24 24"
@@ -273,6 +315,7 @@
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 					{@html data.articleHtml}
 				</div>
+				<div class="mt-10">{@render textSizeControl()}</div>
 			{/if}
 
 			{#if project.links.length > 0}
@@ -323,9 +366,23 @@
 	>
 		{#if showAlreadyHere}
 			<p
-				transition:fly={{ y: 8, duration: prefersReducedMotion() ? 0 : 200 }}
-				class="rounded-sm border border-border bg-card/95 px-4 py-2.5 text-sm font-medium text-foreground shadow-lg backdrop-blur-sm"
+				transition:fly={{ y: 32, duration: prefersReducedMotion() ? 0 : 350, easing: backOut }}
+				class="flex items-center gap-2.5 rounded-sm border border-accent bg-accent px-5 py-3 text-base font-semibold text-accent-foreground shadow-xl shadow-accent/30"
 			>
+				<svg
+					class="size-5 shrink-0"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					aria-hidden="true"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
+					/>
+				</svg>
 				{m.works_already_here()}
 			</p>
 		{/if}
@@ -333,9 +390,20 @@
 </div>
 
 <style>
+	.work-article {
+		font-size: 16px;
+	}
+
+	.work-article[data-size='medium'] {
+		font-size: 18px;
+	}
+
+	.work-article[data-size='large'] {
+		font-size: 20px;
+	}
+
 	.article-body {
 		font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
-		font-size: 18px;
 		line-height: 1.58;
 		letter-spacing: -0.003em;
 		color: var(--fg);
@@ -358,13 +426,13 @@
 
 	.article-body :global(h2) {
 		margin-top: 2em;
-		font-size: 26px;
+		font-size: 1.45em;
 		line-height: 1.25;
 	}
 
 	.article-body :global(h3) {
 		margin-top: 1.9em;
-		font-size: 22px;
+		font-size: 1.2em;
 		line-height: 1.3;
 	}
 
@@ -412,8 +480,16 @@
 	}
 
 	@media (min-width: 640px) {
-		.article-body {
+		.work-article {
+			font-size: 17px;
+		}
+
+		.work-article[data-size='medium'] {
 			font-size: 20px;
+		}
+
+		.work-article[data-size='large'] {
+			font-size: 22px;
 		}
 	}
 </style>

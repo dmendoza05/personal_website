@@ -4,7 +4,6 @@
 	import { resolve } from '$app/paths';
 	import { onDestroy, onMount } from 'svelte';
 	import { createTimeline, type Timeline } from 'animejs';
-	import HomeCarouselCard from '$lib/components/HomeCarouselCard.svelte';
 	import Logo from '$lib/components/Logo.svelte';
 	import { HEADER_TRANSITION_MS, ROUTES_STAGGER_MS } from '$lib/components/header/constants';
 	import { site } from '$lib/data/site';
@@ -67,7 +66,6 @@
 	let sectionEl: HTMLElement | undefined = $state();
 	let navList: HTMLUListElement | undefined = $state();
 	let socialList: HTMLUListElement | undefined = $state();
-	let carouselEl: HTMLElement | undefined = $state();
 	let timeline: Timeline | undefined;
 	let logoSvg: SVGSVGElement | undefined;
 	let routeItems: NodeListOf<HTMLElement> | undefined;
@@ -87,10 +85,6 @@
 			for (const item of [...routeItems, ...socialItems]) {
 				item.style.opacity = '1';
 				item.style.transform = 'none';
-			}
-			if (carouselEl) {
-				carouselEl.style.opacity = '1';
-				carouselEl.style.transform = 'none';
 			}
 			if (!skipIntro) logo.toFullname();
 			else if (heroArrival && logo.getState().startsWith('initials')) {
@@ -116,8 +110,6 @@
 			.call(() => logo.toFullname())
 			.add(routeItems, fadeInTogether, `+=${HEADER_TRANSITION_MS}`)
 			.add(socialItems, fadeInTogether, '<<');
-
-		if (carouselEl) timeline.add(carouselEl, fadeInTogether, '<<');
 	});
 
 	onDestroy(() => {
@@ -166,7 +158,6 @@
 			document.documentElement.style.setProperty('--home-exit-ms', `${CONTENT_FADE_MS}ms`);
 			navList?.style.setProperty('view-transition-name', 'home-routes');
 			socialList?.style.setProperty('view-transition-name', 'home-socials');
-			carouselEl?.style.setProperty('view-transition-name', 'home-carousel');
 			void goto(path);
 			return;
 		}
@@ -191,7 +182,6 @@
 		);
 		timeline.add(routeItems, fadeOutTogether);
 		timeline.add(socialItems, fadeOutTogether, '<<');
-		if (carouselEl) timeline.add(carouselEl, fadeOutTogether, '<<');
 	}
 
 	async function playReturnFromHeader() {
@@ -210,7 +200,6 @@
 			timeline.add(routeItems, fadeInTogether);
 		}
 		timeline.add(socialItems, fadeInTogether, '<<');
-		if (carouselEl) timeline.add(carouselEl, fadeInTogether, '<<');
 	}
 </script>
 
@@ -267,11 +256,4 @@
 			{/each}
 		</ul>
 	</section>
-	<div class="flex items-center justify-center pb-5">
-		<HomeCarouselCard
-			bind:element={carouselEl}
-			class={skipIntro ? '' : 'opacity-0 motion-reduce:opacity-100'}
-			onNavigate={onRouteClick}
-		/>
-	</div>
 </div>

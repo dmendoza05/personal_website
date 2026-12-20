@@ -127,15 +127,13 @@ html:active-view-transition-type(logo-to-header)::view-transition-new(root) {
 }
 
 html:active-view-transition-type(logo-to-header)::view-transition-group(home-routes),
-html:active-view-transition-type(logo-to-header)::view-transition-group(home-socials),
-html:active-view-transition-type(logo-to-header)::view-transition-group(home-carousel) {
+html:active-view-transition-type(logo-to-header)::view-transition-group(home-socials) {
 	z-index: 1;
 	animation: none;
 }
 
 html:active-view-transition-type(logo-to-header)::view-transition-old(home-routes),
-html:active-view-transition-type(logo-to-header)::view-transition-old(home-socials),
-html:active-view-transition-type(logo-to-header)::view-transition-old(home-carousel) {
+html:active-view-transition-type(logo-to-header)::view-transition-old(home-socials) {
 	animation: home-leave var(--home-exit-ms, 400ms) cubic-bezier(0.55, 0.055, 0.675, 0.19)
 		var(--home-exit-delay, 80ms) both;
 	mix-blend-mode: normal;
